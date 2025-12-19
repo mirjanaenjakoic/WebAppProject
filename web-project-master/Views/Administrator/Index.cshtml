@@ -1,0 +1,90 @@
+﻿@model IEnumerable<WEB_Project.Models.Pacijent>
+
+@{ ViewBag.Title = "Upravljanje pacijentima"; }
+
+<h2>Upravljanje pacijentima</h2>
+
+@if (ViewBag.Message != null)
+{
+    <div class="alert alert-danger">
+        @ViewBag.Message
+    </div>
+}
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Korisnicko ime</th>
+            <th>Ime</th>
+            <th>Prezime</th>
+            <th>Email</th>
+            <th>Datum rođenja</th>
+            <th>Akcije</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var pacijent in Model)
+    {
+        <tr>
+            <td>@pacijent.KorisnickoIme</td>
+            <td>@pacijent.Ime</td>
+            <td>@pacijent.Prezime</td>
+            <td>@pacijent.Email</td>
+            <td>@pacijent.DatumRodjenja.ToString("dd/MM/yyyy")</td>
+            <td>
+                @using (Html.BeginForm("AzurirajPacijenta", "Administrator", FormMethod.Post))
+                {
+                @Html.HiddenFor(modelItem => pacijent.KorisnickoIme)
+                <input type="hidden" name="KorisnickoIme" value="@pacijent.KorisnickoIme" />
+                @Html.TextBox("Ime", pacijent.Ime, new { @class = "form-control" })
+                @Html.TextBox("Prezime", pacijent.Prezime, new { @class = "form-control" })
+                @Html.TextBox("Email", pacijent.Email, new { @class = "form-control" })
+                @Html.TextBox("Sifra", pacijent.Sifra, new { @class = "form-control" })
+                <input type="hidden" name="DatumRodjenja" value="@pacijent.DatumRodjenja.ToString("yyyy-MM-dd")" />
+                <button type="submit" class="btn btn-primary">Ažuriraj</button>
+                }
+                @using (Html.BeginForm("ObrisiPacijenta", "Administrator", FormMethod.Post))
+                {
+                    @Html.HiddenFor(modelItem => pacijent.KorisnickoIme) 
+                    <input type="hidden" name="KorisnickoIme" value="@pacijent.KorisnickoIme" /> 
+                    <button type="submit" class="btn btn-danger">Obriši</button>                
+                }
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+<h3>Kreiraj novog pacijenta</h3>
+@using (Html.BeginForm("KreirajPacijenta", "Administrator", FormMethod.Post))
+{
+    <div class="form-group">
+        @Html.Label("Korisnicko ime")
+        @Html.TextBox("KorisnickoIme", null, new { @class = "form-control" })
+    </div>
+    <div class="form-group">
+        @Html.Label("Ime")
+        @Html.TextBox("Ime", null, new { @class = "form-control" })
+    </div>
+    <div class="form-group">
+        @Html.Label("Prezime")
+        @Html.TextBox("Prezime", null, new { @class = "form-control" })
+    </div>
+    <div class="form-group">
+        @Html.Label("Email")
+        @Html.TextBox("Email", null, new { @class = "form-control" })
+    </div>
+    <div class="form-group">
+        @Html.Label("Sifra")
+        @Html.TextBox("Sifra", null, new { @class = "form-control" })
+    </div>
+    <div class="form-group">
+        @Html.Label("JMBG")
+        @Html.TextBox("JMBG", null, new { @class = "form-control" })
+    </div>
+    <div class="form-group">
+        @Html.Label("Datum rođenja")
+        @Html.TextBox("DatumRodjenja", null, new { @class = "form-control", type = "date" })
+    </div>
+    <button type="submit" class="btn btn-primary">Kreiraj</button>
+}

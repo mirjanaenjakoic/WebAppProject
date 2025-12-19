@@ -1,0 +1,60 @@
+﻿@model IEnumerable<WEB_Project.Models.Termin>
+
+@{
+    ViewBag.Title = "Termini lekara";
+}
+
+<h2>Termini lekara</h2>
+
+@if (ViewBag.Message != null)
+{
+    <div class="alert alert-danger">
+        @ViewBag.Message
+    </div>
+}
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>ID Termina</th>
+            <th>Datum i vreme</th>
+            <th>Status</th>
+            <th>Opis terapije</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var termin in Model.OrderBy(t => t.Id))
+        {
+            <tr>
+                <td>@termin.Id</td>
+                <td>@termin.DatumVreme.ToString("dd/MM/yyyy HH:mm")</td>
+                <td>@(termin.Status ? "Zakazan" : "Slobodan")</td>
+                <td>@termin.OpisTerapije</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<h3>Kreiraj novi termin</h3>
+@using (Html.BeginForm("KreirajTermin", "Lekar", FormMethod.Post))
+{
+    <div class="form-group">
+        @Html.Label("Datum i vreme")
+        @Html.TextBox("DatumVreme", null, new { @class = "form-control", type = "datetime-local" })
+    </div>
+    <button type="submit" class="btn btn-primary">Kreiraj</button>
+}
+
+<h3>Kreiraj terapiju</h3>
+@using (Html.BeginForm("KreirajTerapiju", "Lekar", FormMethod.Post))
+{
+    <div class="form-group">
+        @Html.Label("ID termina")
+        @Html.DropDownList("terminId", new SelectList(Model.Where(t => t.Status).Select(t => new { Id = t.Id, Text = $"{t.Id} - {t.DatumVreme.ToString("dd/MM/yyyy HH:mm")} - {t.OpisTerapije}" }), "Id", "Text", null, new { @class = "form-control" }))
+    </div>
+    <div class="form-group">
+        @Html.Label("Opis terapije")
+        @Html.TextBox("terapija", null, new { @class = "form-control" })
+    </div>
+    <button type="submit" class="btn btn-primary">Kreiraj</button>
+}

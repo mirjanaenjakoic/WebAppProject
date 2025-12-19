@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ArrayOfAdministrator xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Administrator>
+    <KorisnickoIme>admin1</KorisnickoIme>
+    <Sifra>admin1</Sifra>
+    <Ime>Ana</Ime>
+    <Prezime>Anic</Prezime>
+    <DatumRodjenja>1970-03-03T00:00:00</DatumRodjenja>
+  </Administrator>
+</ArrayOfAdministrator>

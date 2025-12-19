@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ArrayOfPacijent xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Pacijent>
+    <KorisnickoIme>pacijent1</KorisnickoIme>
+    <JMBG>1234567890123</JMBG>
+    <Sifra>pacijent1</Sifra>
+    <Ime>Petar</Ime>
+    <Prezime>Petrovic</Prezime>
+    <DatumRodjenja>1980-01-01T00:00:00</DatumRodjenja>
+    <Email>petar@example.com</Email>
+    <ZakazaniTermini>
+      <Termin>
+        <Id>2</Id>
+        <Status>true</Status>
+        <DatumVreme>2024-07-02T11:00:00</DatumVreme>
+        <OpisTerapije />
+      </Termin>
+      <Termin>
+        <Id>4</Id>
+        <Status>true</Status>
+        <DatumVreme>2024-09-10T04:12:00</DatumVreme>
+        <OpisTerapije />
+      </Termin>
+      <Termin>
+        <Id>1</Id>
+        <Status>true</Status>
+        <DatumVreme>2024-07-01T10:00:00</DatumVreme>
+        <OpisTerapije />
+      </Termin>
+      <Termin>
+        <Id>6</Id>
+        <Status>true</Status>
+        <DatumVreme>2024-09-25T05:06:00</DatumVreme>
+        <OpisTerapije>abc</OpisTerapije>
+      </Termin>
+      <Termin>
+        <Id>5</Id>
+        <Status>true</Status>
+        <DatumVreme>2024-09-20T04:19:00</DatumVreme>
+        <OpisTerapije />
+      </Termin>
+    </ZakazaniTermini>
+  </Pacijent>
+</ArrayOfPacijent>

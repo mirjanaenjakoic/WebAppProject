@@ -1,0 +1,58 @@
+﻿@model IEnumerable<WEB_Project.Models.Termin>
+
+@{
+    ViewBag.Title = "Termini";
+}
+
+    <h2>Slobodni termini</h2>
+
+    @if (ViewBag.Message != null)
+    {
+<div class="alert alert-danger">
+    @ViewBag.Message
+</div>}
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Datum i vreme</th>
+                <th>Status</th>
+                <th>Akcije</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var termin in Model)
+            {
+<tr>
+    <td>@termin.DatumVreme.ToString("dd/MM/yyyy HH:mm")</td>
+    <td>@(termin.Status ? "Zakazan" : "Slobodan")</td>
+    <td>
+        @if (!termin.Status)
+        {
+<form action="@Url.Action("ZakaziTermin", "Pacijent")" method="post">
+    <input type="hidden" name="terminId" value="@termin.Id" />
+    <button type="submit" class="btn btn-primary">Zakazi</button>
+</form>}
+    </td>
+</tr>}
+        </tbody>
+    </table>
+
+    <h2>Vaši zakazani termini</h2>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Datum i vreme</th>
+                <th>Opis terapije</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var termin in ViewBag.ZakazaniTermini)
+            {
+<tr>
+    <td>@termin.DatumVreme.ToString("dd/MM/yyyy HH:mm")</td>
+    <td>@termin.OpisTerapije</td>
+</tr>}
+        </tbody>
+    </table>
